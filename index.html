@@ -22,15 +22,24 @@
       background: #1d222e;
       text-align: center;
     }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
     .bouton {
       display: inline-block;
-      margin-top: 20px;
       padding: 14px 24px;
       border-radius: 8px;
       background: #2ea043;
       color: #ffffff;
       text-decoration: none;
       font-weight: bold;
+    }
+    .bouton-discord {
+      background: #5865f2;
     }
     .note {
       margin-top: 18px;
@@ -43,9 +52,14 @@
   <div class="carte">
     <h1>lybigame</h1>
     <p>Jeu de labyrinthe — Mise à jour automatique à chaque lancement.</p>
-    <a class="bouton" href="https://github.com/robmanchaine-svg/lybigame/releases/latest/download/updater.exe">
-      Télécharger l'updater (Windows)
-    </a>
+    <div class="actions">
+      <a class="bouton" href="https://github.com/robmanchaine-svg/lybigame/releases/latest/download/updater.exe">
+        Télécharger l'updater (Windows)
+      </a>
+      <a class="bouton bouton-discord" href="https://discord.gg/HduXPjfrAC" target="_blank" rel="noopener noreferrer">
+        Rejoindre le serveur Discord
+      </a>
+    </div>
     <p class="note">
       Placez le fichier dans un dossier dédié puis lancez-le. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
     </p>
