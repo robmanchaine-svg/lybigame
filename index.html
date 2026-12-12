@@ -41,8 +41,16 @@
     .bouton-discord {
       background: #5865f2;
     }
+    .merci {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #252b3b;
+      font-size: 0.95rem;
+      color: #d8e0f0;
+    }
     .note {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 0.9rem;
       color: #b7c0d1;
     }
@@ -53,16 +61,63 @@
     <h1>lybigame</h1>
     <p>Jeu de labyrinthe — Mise à jour automatique à chaque lancement.</p>
     <div class="actions">
-      <a class="bouton" href="https://github.com/robmanchaine-svg/lybigame/releases/latest/download/updater.exe">
+      <a
+        id="btn-download"
+        class="bouton"
+        href="https://github.com/robmanchaine-svg/lybigame/releases/latest/download/updater.exe"
+      >
         Télécharger l'updater (Windows)
       </a>
-      <a class="bouton bouton-discord" href="https://discord.gg/HduXPjfrAC" target="_blank" rel="noopener noreferrer">
+      <a
+        class="bouton bouton-discord"
+        href="https://discord.gg/HduXPjfrAC"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Rejoindre le serveur Discord
       </a>
     </div>
+
+    <div class="merci">
+      Merci aux <strong id="compteur-clics">...</strong> personnes qui ont téléchargé le jeu !
+    </div>
+
     <p class="note">
       Placez le fichier dans un dossier dédié puis lancez-le. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
     </p>
   </div>
+
+  <script>
+    // API gratuite de compteur global compatible avec GitHub Pages (statique)
+    const NAMESPACE = "robmanchaine-svg-lybigame";
+    const KEY = "updater-downloads";
+    const API_BASE = `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`;
+
+    const compteurEl = document.getElementById("compteur-clics");
+    const btnDownload = document.getElementById("btn-download");
+
+    // 1. Afficher le nombre actuel de clics à l'ouverture de la page
+    fetch(`${API_BASE}/`)
+      .then((res) => res.json())
+      .then((data) => {
+        compteurEl.textContent = typeof data.count === "number" ? data.count : 0;
+      })
+      .catch(() => {
+        compteurEl.textContent = "nombreuses";
+      });
+
+    // 2. Incrémenter le compteur quand quelqu'un clique sur le bouton de téléchargement
+    btnDownload.addEventListener("click", () => {
+      // keepalive permet d'envoyer la requête même si le téléchargement démarre immédiatement
+      fetch(`${API_BASE}/up`, { keepalive: true })
+        .then((res) => res.json())
+        .then((data) => {
+          if (typeof data.count === "number") {
+            compteurEl.textContent = data.count;
+          }
+        })
+        .catch(() => {});
+    });
+  </script>
 </body>
 </html>
