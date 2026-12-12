@@ -79,7 +79,7 @@
     </div>
 
     <div class="merci">
-      Merci aux <strong id="compteur-clics">...</strong> personnes qui ont téléchargé le jeu !
+      Merci aux <strong id="compteur-clics">2</strong> personnes qui ont téléchargé le jeu !
     </div>
 
     <p class="note">
@@ -95,20 +95,6 @@
     const compteurEl = document.getElementById("compteur-clics");
     const btnDownload = document.getElementById("btn-download");
 
-    // 1. Afficher la valeur actuelle au chargement
-    fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${KEY}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then((data) => {
-        compteurEl.textContent = typeof data.value === "number" ? data.value : 0;
-      })
-      .catch(() => {
-        compteurEl.textContent = "nombreuses";
-      });
-
-    // 2. Incrémenter (+1) et mettre à jour l'affichage au clic sur le bouton
     btnDownload.addEventListener("click", () => {
       fetch(HIT_URL, { keepalive: true })
         .then((res) => {
