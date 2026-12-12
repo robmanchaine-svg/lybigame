@@ -88,47 +88,36 @@
   </div>
 
   <script>
-    const WORKSPACE = "robmanWORK";
-    const COUNTER_NAME = "nbr-telechargement-lybigame";
-    const BASE_URL = `https://api.counterapi.dev/v2/${WORKSPACE}/${COUNTER_NAME}`;
+    const NAMESPACE = "nbrdlybigame";
+    const KEY = "0000";
+    const HIT_URL = `https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${KEY}`;
 
     const compteurEl = document.getElementById("compteur-clics");
     const btnDownload = document.getElementById("btn-download");
 
-    function extractCount(payload) {
-      if (!payload || typeof payload !== "object") return null;
-      if (typeof payload.count === "number") return payload.count;
-      if (typeof payload.value === "number") return payload.value;
-      if (payload.data && typeof payload.data.count === "number") return payload.data.count;
-      if (payload.data && typeof payload.data.up_count === "number") return payload.data.up_count;
-      return null;
-    }
-
-    // 1. Afficher la valeur actuelle à l'ouverture de la page
-    fetch(`${BASE_URL}/`)
+    // 1. Afficher la valeur actuelle au chargement
+    fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${KEY}`)
       .then((res) => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then((data) => {
-        const val = extractCount(data);
-        compteurEl.textContent = val !== null ? val : 0;
+        compteurEl.textContent = typeof data.value === "number" ? data.value : 0;
       })
       .catch(() => {
         compteurEl.textContent = "nombreuses";
       });
 
-    // 2. Incrémenter lors d'un clic sur le bouton de téléchargement
+    // 2. Incrémenter (+1) et mettre à jour l'affichage au clic sur le bouton
     btnDownload.addEventListener("click", () => {
-      fetch(`${BASE_URL}/up`, { keepalive: true })
+      fetch(HIT_URL, { keepalive: true })
         .then((res) => {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
         .then((data) => {
-          const val = extractCount(data);
-          if (val !== null) {
-            compteurEl.textContent = val;
+          if (typeof data.value === "number") {
+            compteurEl.textContent = data.value;
           }
         })
         .catch(() => {});
