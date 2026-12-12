@@ -88,32 +88,47 @@
   </div>
 
   <script>
-    // API gratuite de compteur global compatible avec GitHub Pages (statique)
-    const NAMESPACE = "robmanchaine-svg-lybigame";
-    const KEY = "updater-downloads";
-    const API_BASE = `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`;
+    const WORKSPACE = "robmanWORK";
+    const COUNTER_NAME = "nbr-telechargement-lybigame";
+    const BASE_URL = `https://api.counterapi.dev/v2/${WORKSPACE}/${COUNTER_NAME}`;
 
     const compteurEl = document.getElementById("compteur-clics");
     const btnDownload = document.getElementById("btn-download");
 
-    // 1. Afficher le nombre actuel de clics à l'ouverture de la page
-    fetch(`${API_BASE}/`)
-      .then((res) => res.json())
+    function extractCount(payload) {
+      if (!payload || typeof payload !== "object") return null;
+      if (typeof payload.count === "number") return payload.count;
+      if (typeof payload.value === "number") return payload.value;
+      if (payload.data && typeof payload.data.count === "number") return payload.data.count;
+      if (payload.data && typeof payload.data.up_count === "number") return payload.data.up_count;
+      return null;
+    }
+
+    // 1. Afficher la valeur actuelle à l'ouverture de la page
+    fetch(`${BASE_URL}/`)
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then((data) => {
-        compteurEl.textContent = typeof data.count === "number" ? data.count : 0;
+        const val = extractCount(data);
+        compteurEl.textContent = val !== null ? val : 0;
       })
       .catch(() => {
         compteurEl.textContent = "nombreuses";
       });
 
-    // 2. Incrémenter le compteur quand quelqu'un clique sur le bouton de téléchargement
+    // 2. Incrémenter lors d'un clic sur le bouton de téléchargement
     btnDownload.addEventListener("click", () => {
-      // keepalive permet d'envoyer la requête même si le téléchargement démarre immédiatement
-      fetch(`${API_BASE}/up`, { keepalive: true })
-        .then((res) => res.json())
+      fetch(`${BASE_URL}/up`, { keepalive: true })
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
         .then((data) => {
-          if (typeof data.count === "number") {
-            compteurEl.textContent = data.count;
+          const val = extractCount(data);
+          if (val !== null) {
+            compteurEl.textContent = val;
           }
         })
         .catch(() => {});
