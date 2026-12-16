@@ -16,7 +16,7 @@
       margin: 0;
     }
     .carte {
-      max-width: 540px;
+      max-width: 560px;
       padding: 32px;
       border-radius: 12px;
       background: #1d222e;
@@ -31,7 +31,7 @@
     }
     .bouton {
       display: inline-block;
-      padding: 14px 22px;
+      padding: 14px 20px;
       border-radius: 8px;
       background: #2ea043;
       color: #ffffff;
@@ -47,7 +47,7 @@
     .bouton-youtube {
       background: #ff0033;
     }
-    .bouton-cgu {
+    .bouton-legal {
       background: #333c52;
       color: #e6ecf8;
     }
@@ -102,7 +102,7 @@
       margin: 0;
       font-size: 1.15rem;
     }
-    .fermer-cgu {
+    .fermer-modale {
       background: #333c52;
       color: #ffffff;
       border: none;
@@ -111,12 +111,12 @@
       cursor: pointer;
       font-weight: bold;
     }
-    .cgu-texte h3 {
+    .texte-legal h3 {
       margin: 18px 0 6px;
       font-size: 1rem;
       color: #ffffff;
     }
-    .cgu-texte p {
+    .texte-legal p {
       margin: 0 0 10px;
       line-height: 1.5;
       color: #d4dce9;
@@ -152,8 +152,11 @@
       >
         Chaîne YouTube
       </a>
-      <a id="btn-cgu" href="#cgu" class="bouton bouton-cgu">
+      <a id="btn-cgu" href="#cgu" class="bouton bouton-legal">
         Conditions d'utilisation (CGU)
+      </a>
+      <a id="btn-confidentialite" href="#confidentialite" class="bouton bouton-legal">
+        Politique de confidentialité
       </a>
     </div>
 
@@ -166,13 +169,14 @@
     </p>
   </div>
 
+  <!-- Modale CGU (#cgu) -->
   <div id="cgu" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-cgu">
     <div class="modale-boite">
       <div class="modale-entete">
         <h2 id="titre-cgu">CONDITIONS D'UTILISATION DE LYBIGAME (version 1)</h2>
-        <button id="fermer-cgu" type="button" class="fermer-cgu">Fermer</button>
+        <button type="button" class="fermer-modale" data-fermer-modale>Fermer</button>
       </div>
-      <div class="cgu-texte">
+      <div class="texte-legal">
         <h3>1. Le jeu</h3>
         <p>LybiGame est un jeu de labyrinthe gratuit, créé par un particulier. Il est fourni « tel quel », sans garantie : il peut contenir des bugs, être modifié ou arrêté à tout moment.</p>
 
@@ -196,6 +200,45 @@
 
         <h3>8. Responsabilité</h3>
         <p>Tu utilises le jeu à tes propres risques. Le créateur n'est pas responsable des pertes de données, d'un compte suspendu ou d'une interruption du service.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Politique de confidentialité (#confidentialite) -->
+  <div id="confidentialite" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-confidentialite">
+    <div class="modale-boite">
+      <div class="modale-entete">
+        <h2 id="titre-confidentialite">POLITIQUE DE CONFIDENTIALITÉ DE LYBIGAME (version 1)</h2>
+        <button type="button" class="fermer-modale" data-fermer-modale>Fermer</button>
+      </div>
+      <div class="texte-legal">
+        <h3>1. Qui est responsable du traitement ?</h3>
+        <p>LybiGame est un jeu de labyrinthe gratuit développé par un particulier (créateur et administrateur du projet). Pour toute question relative à tes données personnelles, tu peux nous contacter via le serveur Discord officiel du jeu (bouton « Rejoindre le serveur Discord » sur la page du jeu ou dans le menu).</p>
+
+        <h3>2. Quelles données sont collectées et pourquoi ?</h3>
+        <p><strong>Mode hors ligne :</strong> tu peux jouer sans créer de compte. Aucune donnée de compte en ligne n'est alors enregistrée sur le serveur du jeu.</p>
+        <p><strong>Adresse e-mail :</strong> utilisée uniquement pour vérifier ton compte et sécuriser l'accès.</p>
+        <p><strong>Nom d'utilisateur et mot de passe :</strong> nécessaires pour te connecter au service en ligne. Le mot de passe est conservé sous forme chiffrée / hachée (illisible en clair, y compris pour l'administrateur).</p>
+        <p><strong>Données de progression et sociales :</strong> statistiques de jeu, Labycoins, objets et liste d'amis, afin de faire fonctionner le jeu et de sauvegarder ta progression.</p>
+        <p><strong>Journaux techniques de l'hébergeur :</strong> l'hébergeur du serveur peut enregistrer des informations techniques de connexion (comme l'adresse IP, la date et l'heure) pour assurer la sécurité, le bon fonctionnement technique et la prévention des abus.</p>
+
+        <h3>3. Finalités et non-revente</h3>
+        <p>Tes données servent uniquement à créer et gérer ton compte joueur, fournir les fonctionnalités en ligne et la sauvegarde de ta progression, et assurer la sécurité du service. Nous ne vendons pas tes données personnelles à des tiers.</p>
+
+        <h3>4. Hébergement et services tiers</h3>
+        <p>Les données de jeu et de compte sont stockées sur l'infrastructure d'hébergement utilisée pour le service en ligne de LybiGame. Les fichiers sont distribués via le dépôt officiel du projet sur GitHub, et les liens externes (Discord, YouTube) renvoient vers des plateformes tierces soumises à leurs propres règles.</p>
+
+        <h3>5. Durée de conservation</h3>
+        <p>Les données de compte sont conservées tant que le compte reste actif ou jusqu'à demande de suppression, sous réserve des obligations légales ou de sécurité. Les journaux techniques sont conservés par l'hébergeur selon ses paramètres de sécurité et d'exploitation.</p>
+
+        <h3>6. Âge minimum</h3>
+        <p>Pour créer un compte, tu dois avoir au moins 13 ans. Si tu as moins de 15 ans, la création du compte et l'utilisation des services en ligne doivent se faire avec l'accord d'un parent ou d'un responsable légal.</p>
+
+        <h3>7. Tes droits</h3>
+        <p>Tu peux demander l'accès à tes données, leur rectification ou la suppression de ton compte en contactant l'équipe via le serveur Discord officiel du jeu.</p>
+
+        <h3>8. Modifications</h3>
+        <p>Cette politique de confidentialité peut évoluer au fil des mises à jour du jeu ou du service en ligne. La version en vigueur est indiquée en haut du document.</p>
       </div>
     </div>
   </div>
@@ -238,55 +281,65 @@
         .catch(() => {});
     });
 
-    // 3. Ouverture / fermeture des CGU avec lien direct #cgu
-    const btnCgu = document.getElementById("btn-cgu");
-    const modaleCgu = document.getElementById("cgu");
-    const fermerCgu = document.getElementById("fermer-cgu");
+    // 3. Gestion des modales #cgu et #confidentialite
+    const modales = {
+      "#cgu": document.getElementById("cgu"),
+      "#confidentialite": document.getElementById("confidentialite"),
+    };
 
-    function ouvrirCgu(majHash = true) {
-      modaleCgu.classList.add("ouverte");
-      if (majHash && window.location.hash !== "#cgu") {
-        history.replaceState(null, "", "#cgu");
-      }
-    }
-
-    function fermerModaleCgu() {
-      modaleCgu.classList.remove("ouverte");
-      if (window.location.hash === "#cgu") {
+    function fermerToutesModales(nettoyerHash = true) {
+      Object.values(modales).forEach((el) => el.classList.remove("ouverte"));
+      if (nettoyerHash && (window.location.hash === "#cgu" || window.location.hash === "#confidentialite")) {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     }
 
-    btnCgu.addEventListener("click", (event) => {
-      event.preventDefault();
-      ouvrirCgu(true);
-    });
-
-    fermerCgu.addEventListener("click", fermerModaleCgu);
-
-    modaleCgu.addEventListener("click", (event) => {
-      if (event.target === modaleCgu) {
-        fermerModaleCgu();
+    function ouvrirModaleDepuisHash(hash, majHash = true) {
+      const cible = modales[hash];
+      if (!cible) {
+        fermerToutesModales(false);
+        return;
       }
+      Object.values(modales).forEach((el) => el.classList.remove("ouverte"));
+      cible.classList.add("ouverte");
+      if (majHash && window.location.hash !== hash) {
+        history.replaceState(null, "", hash);
+      }
+    }
+
+    document.getElementById("btn-cgu").addEventListener("click", (e) => {
+      e.preventDefault();
+      ouvrirModaleDepuisHash("#cgu", true);
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modaleCgu.classList.contains("ouverte")) {
-        fermerModaleCgu();
+    document.getElementById("btn-confidentialite").addEventListener("click", (e) => {
+      e.preventDefault();
+      ouvrirModaleDepuisHash("#confidentialite", true);
+    });
+
+    document.querySelectorAll("[data-fermer-modale]").forEach((btn) => {
+      btn.addEventListener("click", () => fermerToutesModales(true));
+    });
+
+    Object.values(modales).forEach((modale) => {
+      modale.addEventListener("click", (e) => {
+        if (e.target === modale) {
+          fermerToutesModales(true);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        fermerToutesModales(true);
       }
     });
 
     window.addEventListener("hashchange", () => {
-      if (window.location.hash === "#cgu") {
-        ouvrirCgu(false);
-      } else {
-        modaleCgu.classList.remove("ouverte");
-      }
+      ouvrirModaleDepuisHash(window.location.hash, false);
     });
 
-    if (window.location.hash === "#cgu") {
-      ouvrirCgu(false);
-    }
+    ouvrirModaleDepuisHash(window.location.hash, false);
   </script>
 </body>
 </html>
