@@ -16,7 +16,7 @@
       margin: 0;
     }
     .carte {
-      max-width: 520px;
+      max-width: 540px;
       padding: 32px;
       border-radius: 12px;
       background: #1d222e;
@@ -31,18 +31,25 @@
     }
     .bouton {
       display: inline-block;
-      padding: 14px 24px;
+      padding: 14px 22px;
       border-radius: 8px;
       background: #2ea043;
       color: #ffffff;
       text-decoration: none;
       font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
     .bouton-discord {
       background: #5865f2;
     }
     .bouton-youtube {
       background: #ff0033;
+    }
+    .bouton-cgu {
+      background: #333c52;
+      color: #e6ecf8;
     }
     .merci {
       margin-top: 22px;
@@ -56,6 +63,64 @@
       margin-top: 16px;
       font-size: 0.9rem;
       color: #b7c0d1;
+    }
+    .modale-fond {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 15, 0.82);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modale-fond.ouverte {
+      display: flex;
+    }
+    .modale-boite {
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #1d222e;
+      color: #f4f6fb;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: left;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .modale-entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #2e374b;
+      padding-bottom: 12px;
+    }
+    .modale-entete h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .fermer-cgu {
+      background: #333c52;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .cgu-texte h3 {
+      margin: 18px 0 6px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+    .cgu-texte p {
+      margin: 0 0 10px;
+      line-height: 1.5;
+      color: #d4dce9;
+      font-size: 0.93rem;
     }
   </style>
 </head>
@@ -87,6 +152,9 @@
       >
         Chaîne YouTube
       </a>
+      <button id="btn-cgu" type="button" class="bouton bouton-cgu">
+        Conditions d'utilisation (CGU)
+      </button>
     </div>
 
     <div class="merci">
@@ -96,6 +164,40 @@
     <p class="note">
       Placez le fichier dans un dossier dédié puis lancez-le. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
     </p>
+  </div>
+
+  <div id="modale-cgu" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-cgu">
+    <div class="modale-boite">
+      <div class="modale-entete">
+        <h2 id="titre-cgu">CONDITIONS D'UTILISATION DE LYBIGAME (version 1)</h2>
+        <button id="fermer-cgu" type="button" class="fermer-cgu">Fermer</button>
+      </div>
+      <div class="cgu-texte">
+        <h3>1. Le jeu</h3>
+        <p>LybiGame est un jeu de labyrinthe gratuit, créé par un particulier. Il est fourni « tel quel », sans garantie : il peut contenir des bugs, être modifié ou arrêté à tout moment.</p>
+
+        <h3>2. Ce que fait ce lanceur</h3>
+        <p>Il télécharge le jeu depuis la page des versions du projet sur GitHub, vérifie que le fichier n'a pas été modifié (empreinte SHA-256), l'installe dans le dossier que tu choisis (par défaut dans ton profil Windows, sans droits administrateur) et le met à jour quand une nouvelle version sort. Il peut créer des raccourcis (Bureau, menu Démarrer) et s'ajoute à la liste « Applications installées » pour pouvoir être désinstallé. Il ne fait rien d'autre sur ton ordinateur.</p>
+
+        <h3>3. Ton compte et tes données</h3>
+        <p>Jouer en ligne demande un compte : adresse mail, nom d'utilisateur et mot de passe. Le mot de passe est conservé sous forme chiffrée (illisible, même pour l'administrateur). Le mail sert uniquement à vérifier ton compte. Le serveur garde aussi tes statistiques, tes Labycoins, tes objets et ta liste d'amis. L'hébergeur du serveur peut conserver des journaux techniques (adresse IP, date). Tu peux jouer hors ligne, sans compte. Pour demander l'accès à tes données ou la suppression de ton compte, contacte-nous sur le serveur Discord du jeu (bouton « Rejoindre le Discord » dans le menu).</p>
+
+        <h3>4. Âge</h3>
+        <p>Pour créer un compte, tu dois avoir au moins 13 ans. Si tu as moins de 15 ans, tu dois avoir l'accord d'un parent ou d'un responsable légal.</p>
+
+        <h3>5. Règles de bonne conduite</h3>
+        <p>Pas de triche (modifier le jeu pour avoir un avantage), pas d'insultes ni de harcèlement, pas de tentative de piratage du serveur ou des comptes des autres. Un compte peut être suspendu ou supprimé en cas de triche ou d'abus, avec ou sans prévenir.</p>
+
+        <h3>6. Avertissement de Windows ou de ton antivirus</h3>
+        <p>Le jeu n'est pas (encore) signé numériement par un éditeur reconnu : Windows ou ton antivirus peut afficher un avertissement la première fois, comme pour tout programme peu répandu. Le lanceur ne télécharge que depuis le dépôt officiel du projet et vérifie chaque fichier avant de l'installer.</p>
+
+        <h3>7. Droits</h3>
+        <p>Le jeu, ses images et ses sons appartiennent à leurs auteurs. Tu peux jouer, filmer et partager tes parties. Tu ne peux pas revendre le jeu ni en distribuer une version modifiée.</p>
+
+        <h3>8. Responsabilité</h3>
+        <p>Tu utilises le jeu à tes propres risques. Le créateur n'est pas responsable des pertes de données, d'un compte suspendu ou d'une interruption du service.</p>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -134,6 +236,31 @@
           }
         })
         .catch(() => {});
+    });
+
+    // 3. Ouverture / fermeture de la fenêtre des CGU
+    const btnCgu = document.getElementById("btn-cgu");
+    const modaleCgu = document.getElementById("modale-cgu");
+    const fermerCgu = document.getElementById("fermer-cgu");
+
+    btnCgu.addEventListener("click", () => {
+      modaleCgu.classList.add("ouverte");
+    });
+
+    fermerCgu.addEventListener("click", () => {
+      modaleCgu.classList.remove("ouverte");
+    });
+
+    modaleCgu.addEventListener("click", (event) => {
+      if (event.target === modaleCgu) {
+        modaleCgu.classList.remove("ouverte");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modaleCgu.classList.contains("ouverte")) {
+        modaleCgu.classList.remove("ouverte");
+      }
     });
   </script>
 </body>
