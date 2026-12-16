@@ -152,9 +152,9 @@
       >
         Chaîne YouTube
       </a>
-      <button id="btn-cgu" type="button" class="bouton bouton-cgu">
+      <a id="btn-cgu" href="#cgu" class="bouton bouton-cgu">
         Conditions d'utilisation (CGU)
-      </button>
+      </a>
     </div>
 
     <div class="merci">
@@ -166,7 +166,7 @@
     </p>
   </div>
 
-  <div id="modale-cgu" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-cgu">
+  <div id="cgu" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-cgu">
     <div class="modale-boite">
       <div class="modale-entete">
         <h2 id="titre-cgu">CONDITIONS D'UTILISATION DE LYBIGAME (version 1)</h2>
@@ -189,7 +189,7 @@
         <p>Pas de triche (modifier le jeu pour avoir un avantage), pas d'insultes ni de harcèlement, pas de tentative de piratage du serveur ou des comptes des autres. Un compte peut être suspendu ou supprimé en cas de triche ou d'abus, avec ou sans prévenir.</p>
 
         <h3>6. Avertissement de Windows ou de ton antivirus</h3>
-        <p>Le jeu n'est pas (encore) signé numériement par un éditeur reconnu : Windows ou ton antivirus peut afficher un avertissement la première fois, comme pour tout programme peu répandu. Le lanceur ne télécharge que depuis le dépôt officiel du projet et vérifie chaque fichier avant de l'installer.</p>
+        <p>Le jeu n'est pas (encore) signé numériquement par un éditeur reconnu : Windows ou ton antivirus peut afficher un avertissement la première fois, comme pour tout programme peu répandu. Le lanceur ne télécharge que depuis le dépôt officiel du projet et vérifie chaque fichier avant de l'installer.</p>
 
         <h3>7. Droits</h3>
         <p>Le jeu, ses images et ses sons appartiennent à leurs auteurs. Tu peux jouer, filmer et partager tes parties. Tu ne peux pas revendre le jeu ni en distribuer une version modifiée.</p>
@@ -238,30 +238,55 @@
         .catch(() => {});
     });
 
-    // 3. Ouverture / fermeture de la fenêtre des CGU
+    // 3. Ouverture / fermeture des CGU avec lien direct #cgu
     const btnCgu = document.getElementById("btn-cgu");
-    const modaleCgu = document.getElementById("modale-cgu");
+    const modaleCgu = document.getElementById("cgu");
     const fermerCgu = document.getElementById("fermer-cgu");
 
-    btnCgu.addEventListener("click", () => {
+    function ouvrirCgu(majHash = true) {
       modaleCgu.classList.add("ouverte");
+      if (majHash && window.location.hash !== "#cgu") {
+        history.replaceState(null, "", "#cgu");
+      }
+    }
+
+    function fermerModaleCgu() {
+      modaleCgu.classList.remove("ouverte");
+      if (window.location.hash === "#cgu") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    btnCgu.addEventListener("click", (event) => {
+      event.preventDefault();
+      ouvrirCgu(true);
     });
 
-    fermerCgu.addEventListener("click", () => {
-      modaleCgu.classList.remove("ouverte");
-    });
+    fermerCgu.addEventListener("click", fermerModaleCgu);
 
     modaleCgu.addEventListener("click", (event) => {
       if (event.target === modaleCgu) {
-        modaleCgu.classList.remove("ouverte");
+        fermerModaleCgu();
       }
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && modaleCgu.classList.contains("ouverte")) {
+        fermerModaleCgu();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#cgu") {
+        ouvrirCgu(false);
+      } else {
         modaleCgu.classList.remove("ouverte");
       }
     });
+
+    if (window.location.hash === "#cgu") {
+      ouvrirCgu(false);
+    }
   </script>
 </body>
 </html>
