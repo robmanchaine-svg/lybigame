@@ -47,6 +47,10 @@
     .bouton-youtube {
       background: #ff0033;
     }
+    .bouton-wiki {
+      background: #1f6feb;
+      color: #ffffff;
+    }
     .bouton-legal {
       background: #333c52;
       color: #e6ecf8;
@@ -78,7 +82,7 @@
       display: flex;
     }
     .modale-boite {
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
@@ -112,15 +116,63 @@
       font-weight: bold;
     }
     .texte-legal h3 {
-      margin: 18px 0 6px;
+      margin: 20px 0 8px;
       font-size: 1rem;
       color: #ffffff;
+      border-left: 3px solid #1f6feb;
+      padding-left: 10px;
     }
     .texte-legal p {
       margin: 0 0 10px;
       line-height: 1.5;
       color: #d4dce9;
       font-size: 0.93rem;
+    }
+    .texte-legal ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      color: #d4dce9;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+    .texte-legal li {
+      margin-bottom: 6px;
+    }
+    .wiki-sommaire {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #252b3b;
+      border-radius: 8px;
+    }
+    .wiki-sommaire a {
+      color: #79c0ff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      background: #1d222e;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .wiki-sommaire a:hover {
+      text-decoration: underline;
+    }
+    .wiki-tableau {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
+    }
+    .wiki-tableau th,
+    .wiki-tableau td {
+      border: 1px solid #2e374b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .wiki-tableau th {
+      background: #252b3b;
+      color: #ffffff;
     }
   </style>
 </head>
@@ -135,6 +187,9 @@
         href="https://github.com/robmanchaine-svg/lybigame/releases/latest/download/updater.exe"
       >
         Télécharger l'updater (Windows)
+      </a>
+      <a id="btn-wiki" href="#wiki" class="bouton bouton-wiki">
+        Wiki du jeu
       </a>
       <a
         class="bouton bouton-discord"
@@ -167,6 +222,77 @@
     <p class="note">
       Placez le fichier dans un dossier dédié puis lancez-le. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
     </p>
+  </div>
+
+  <!-- Modale Wiki (#wiki) -->
+  <div id="wiki" class="modale-fond" role="dialog" aria-modal="true" aria-labelledby="titre-wiki">
+    <div class="modale-boite">
+      <div class="modale-entete">
+        <h2 id="titre-wiki">WIKI OFFICIEL DE LYBIGAME</h2>
+        <button type="button" class="fermer-modale" data-fermer-modale>Fermer</button>
+      </div>
+      <div class="texte-legal">
+        <div class="wiki-sommaire">
+          <a href="#wiki-presentation">1. Présentation</a>
+          <a href="#wiki-modes">2. Modes de jeu</a>
+          <a href="#wiki-economie">3. Labycoins &amp; Objets</a>
+          <a href="#wiki-astuces">4. Astuces</a>
+          <a href="#wiki-faq">5. Installation &amp; FAQ</a>
+        </div>
+
+        <h3 id="wiki-presentation">1. Présentation du jeu</h3>
+        <p><strong>LybiGame</strong> est un jeu de labyrinthe sur Windows où le but est de trouver la sortie le plus vite possible tout en évitant les pièges, les culs-de-sac et les autres joueurs en multijoueur.</p>
+        <ul>
+          <li><strong>Plateforme :</strong> Windows (installation automatique via <code>updater.exe</code>).</li>
+          <li><strong>Mises à jour :</strong> le lanceur vérifie automatiquement la dernière version publiée sur GitHub à chaque démarrage.</li>
+        </ul>
+
+        <h3 id="wiki-modes">2. Modes de jeu</h3>
+        <table class="wiki-tableau">
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Compte requis</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hors ligne</strong></td>
+              <td>Non</td>
+              <td>Idéal pour s'entraîner, découvrir les labyrinthes et jouer sans connexion Internet.</td>
+            </tr>
+            <tr>
+              <td><strong>En ligne</strong></td>
+              <td>Oui</td>
+              <td>Permet d'affronter d'autres joueurs, de sauvegarder ses statistiques, ses Labycoins et d'ajouter des amis.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="wiki-economie">3. Labycoins, Objets et Social</h3>
+        <ul>
+          <li><strong>Labycoins :</strong> la monnaie du jeu gagnée en terminant des labyrinthes et en relevant des défis en ligne.</li>
+          <li><strong>Objets :</strong> éléments déblocables ou achetables avec tes Labycoins pour personnaliser ton expérience ou t'aider en partie.</li>
+          <li><strong>Liste d'amis :</strong> ajoute tes amis depuis le jeu pour suivre leur activité et jouer ensemble.</li>
+        </ul>
+
+        <h3 id="wiki-astuces">4. Conseils pour sortir plus vite du labyrinthe</h3>
+        <ul>
+          <li><strong>Repère les intersections :</strong> mémorise les embranchements déjà explorés pour ne pas tourner en rond.</li>
+          <li><strong>Gère ton rythme :</strong> observe les ouvertures avant de foncer dans un couloir étroit.</li>
+          <li><strong>Utilise tes objets au bon moment :</strong> garde tes bonus pour les zones les plus complexes du labyrinthe.</li>
+        </ul>
+
+        <h3 id="wiki-faq">5. Installation et dépannage</h3>
+        <ul>
+          <li><strong>Avertissement Windows SmartScreen :</strong> lors du premier lancement, clique sur <em>« Informations complémentaires »</em> puis <em>« Exécuter quand même »</em>.</li>
+          <li><strong>Vérification des fichiers :</strong> le lanceur contrôle l'empreinte SHA-256 de chaque fichier téléchargé avant installation.</li>
+          <li><strong>Désinstallation :</strong> le jeu apparaît dans <em>Applications installées</em> sur Windows si tu souhaites le retirer proprement.</li>
+          <li><strong>Besoin d'aide ?</strong> Rejoins le serveur Discord officiel pour signaler un bug ou poser une question.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <!-- Modale CGU (#cgu) -->
@@ -281,20 +407,38 @@
         .catch(() => {});
     });
 
-    // 3. Gestion des modales #cgu et #confidentialite
+    // 3. Gestion des modales (#wiki, #cgu, #confidentialite)
     const modales = {
+      "#wiki": document.getElementById("wiki"),
       "#cgu": document.getElementById("cgu"),
       "#confidentialite": document.getElementById("confidentialite"),
     };
 
+    const sousSectionsWiki = new Set([
+      "#wiki-presentation",
+      "#wiki-modes",
+      "#wiki-economie",
+      "#wiki-astuces",
+      "#wiki-faq",
+    ]);
+
     function fermerToutesModales(nettoyerHash = true) {
       Object.values(modales).forEach((el) => el.classList.remove("ouverte"));
-      if (nettoyerHash && (window.location.hash === "#cgu" || window.location.hash === "#confidentialite")) {
+      const h = window.location.hash;
+      if (nettoyerHash && (modales[h] || sousSectionsWiki.has(h))) {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     }
 
     function ouvrirModaleDepuisHash(hash, majHash = true) {
+      if (sousSectionsWiki.has(hash)) {
+        Object.values(modales).forEach((el) => el.classList.remove("ouverte"));
+        modales["#wiki"].classList.add("ouverte");
+        const section = document.querySelector(hash);
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
       const cible = modales[hash];
       if (!cible) {
         fermerToutesModales(false);
@@ -306,6 +450,11 @@
         history.replaceState(null, "", hash);
       }
     }
+
+    document.getElementById("btn-wiki").addEventListener("click", (e) => {
+      e.preventDefault();
+      ouvrirModaleDepuisHash("#wiki", true);
+    });
 
     document.getElementById("btn-cgu").addEventListener("click", (e) => {
       e.preventDefault();
